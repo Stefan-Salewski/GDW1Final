@@ -11,11 +11,14 @@ public class PlantCard : MonoBehaviour
     private int cost;
     
     [SerializeField]
-    private Image seedPacketArt;
+    private Sprite seedPacketArt;
     
     private bool canBuy, cooldownReady;
     //add sprite later
-    private GameObject plantPrefab;
+    [SerializeField ]
+    private GameObject plantPrefab, hoverPlantPrefab;
+    
+    
 
     public void Setup(PlantCardData data)
     {
@@ -23,6 +26,7 @@ public class PlantCard : MonoBehaviour
         cooldown = data.cooldown;
         currentCooldown = data.initialCooldown;
         plantPrefab = data.prefab;
+        seedPacketArt = data.icon;
         //data.icon use later
         //temp text rem ove later
         cardText.text = data.displayName;
@@ -40,11 +44,16 @@ public class PlantCard : MonoBehaviour
             cooldownReady = false;
             currentCooldown -= Time.deltaTime;
         }
-        
-        //todo add canbuy logic
-        canBuy = true;
-        
-        
+        //price check, turn text red when cant afford
+        if (GameManager.Instance.getSun() >= cost)
+        {
+            canBuy = true;
+        }
+        else
+        {
+            canBuy = false;
+        }
+
         //cooldown visuals
         
         //sun cost visuals
@@ -60,11 +69,14 @@ public class PlantCard : MonoBehaviour
             return;
         }
         //currentCooldown = cooldown;
+        GameObject hoverPlant = Instantiate(hoverPlantPrefab);
+        hoverPlant.GetComponent<HoverPlant>().Setup(seedPacketArt, this);
     }
     
     public void FinalizeBuy()
     {
         currentCooldown = cooldown;
+        GameManager.Instance.changeSun(-cost);
         //todo remove the sun from the players sun bank
     }
     
