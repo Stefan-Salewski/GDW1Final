@@ -153,3 +153,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   spriteRenderer: {fileID: 4641399885675429339}
+  ghostPrefab: {fileID: 4875005978062668414}
+  tileLayer:
+    serializedVersion: 2
+    m_Bits: 64

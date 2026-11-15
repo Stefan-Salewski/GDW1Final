@@ -16,5 +16,5 @@ MonoBehaviour:
   sunCost: 100
   cooldown: 5
   initialCooldown: 0
-  icon: {fileID: 7482667652216324306, guid: 58c990ea0f28aca4a8423d3db7400470, type: 3}
+  icon: {fileID: -3070453432627086885, guid: c75cb0b554e500440b84a8f5496d649c, type: 3}
   prefab: {fileID: 9134497094413657605, guid: 72da5100eb9712d43bae28c90fb2b5d6, type: 3}
