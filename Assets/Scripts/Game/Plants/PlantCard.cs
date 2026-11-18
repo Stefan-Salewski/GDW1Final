@@ -5,24 +5,27 @@ using UnityEngine.UI;
 
 public class PlantCard : MonoBehaviour
 {
-    [SerializeField]
-    private TextMeshProUGUI cardText, costText;
+   
     private float cooldown, currentCooldown;
     private int cost, index;
-    
-    [SerializeField]
-    private Sprite seedPacketArt;
-    
     private bool canBuy, cooldownReady;
     //add sprite later
+    [Header("Placement")]
     [SerializeField ]
     private GameObject plantPrefab, hoverPlantPrefab;
-
+    [SerializeField]
+    private PlantLayer plantLayer;
+    [Header("Visuals")]
     [SerializeField]
     private Slider cooldownSlider;
-
+    [SerializeField]
+    private Sprite seedPacketArt;
+    [SerializeField]
+    private TextMeshProUGUI cardText, costText;
     [SerializeField]
     private GameObject cantAffordTint;
+    
+    
 
     public void Setup(PlantCardData data, int _index)
     {
@@ -32,6 +35,7 @@ public class PlantCard : MonoBehaviour
         currentCooldown = data.initialCooldown;
         plantPrefab = data.prefab;
         seedPacketArt = data.icon;
+        plantLayer = data.plantLayer;
         //data.icon use later
         //temp text rem ove later
         cardText.text = data.displayName;
@@ -81,24 +85,21 @@ public class PlantCard : MonoBehaviour
             //todo play sound effect for unable to buy
             return;
         }
-        //if a plant is already selected and we click any plant button again, it should be deleted
-        if (SeedPacketManager.Instance.GetHoverPlantInstance() != null)
-        {
-            SeedPacketManager.Instance.DeleteHoverPlant();
-            return;
-        }
         Debug.Log("BuyPlant");
         //currentCooldown = cooldown;
-        GameObject hoverPlant = Instantiate(hoverPlantPrefab);
-        hoverPlant.GetComponent<HoverPlant>().Setup(seedPacketArt, this);
-        SeedPacketManager.Instance.SetHoverPlant(hoverPlant, index);
+
+        SeedPacketManager.Instance.SetHoverPlant(seedPacketArt, index);
     }
     
     public void FinalizeBuy()
     {
         cantAffordTint.SetActive(false);
-        Debug.Log("FinalizeBuy");
         currentCooldown = cooldown;
         GameManager.Instance.removeSun(cost);
+    }
+    
+    public PlantLayer GetPlantLayer()
+    {
+        return plantLayer;
     }
 }
