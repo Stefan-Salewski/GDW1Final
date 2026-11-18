@@ -22,12 +22,13 @@ public class SeedPacketManager : MonoBehaviour
     //instantiation stuff
     private bool shoveling = false, planting = false;
 
+    
+    private int selectedPlant;
+    //The hover instance is the visual of the plant attatched to the mouse
+    //the ghost is the see through preview that gets put on the tile you are hovering the plant over
+    [Header("Placement")]
     [SerializeField]
     private GameObject hoverPlantInstance,hoverPlantPrefab;
-    private int selectedPlant;
-    
-    [Header("Placement")]
-    
     [SerializeField]
     private GameObject ghostPlantPrefab, ghostInstance;
     [SerializeField] 
@@ -42,6 +43,7 @@ public class SeedPacketManager : MonoBehaviour
 
     void Start()
     {
+        //create all of our visuals for hovering and turn them off
         _mainCam = Camera.main;
         Instance = this;
         Setup();
@@ -71,8 +73,11 @@ public class SeedPacketManager : MonoBehaviour
 
     void Update()
     {
-        //check what tile we are hovering over and make the ghost preview
-        //create the plant when we click
+        //get the mouses world pos
+        Vector2 screenPos = Mouse.current.position.ReadValue();
+        Vector3 mouseWorldPos = _mainCam.ScreenToWorldPoint(screenPos);
+        mouseWorldPos.z = 0;
+
         if (planting)
         {
             //right click to cancel placement
@@ -81,10 +86,7 @@ public class SeedPacketManager : MonoBehaviour
                 hoverPlantInstance.SetActive(false);
                 planting = false;
             }
-            //get the mouses world pos
-            Vector2 screenPos = Mouse.current.position.ReadValue();
-            Vector3 mouseWorldPos = _mainCam.ScreenToWorldPoint(screenPos);
-            mouseWorldPos.z = 0;
+            
             hoverPlantInstance.transform.position = mouseWorldPos;
             
             //find what tile the mosue is over
@@ -120,6 +122,7 @@ public class SeedPacketManager : MonoBehaviour
             {
                 ghostInstance.SetActive(false);
             }
+            //SHOVEL LOGIC
         } else if (shoveling)
         {
             //cancel on right click
@@ -129,22 +132,20 @@ public class SeedPacketManager : MonoBehaviour
                 shovelHover.SetActive(false);
             }
             //get mouse pos
-            Vector2 screenPos = Mouse.current.position.ReadValue();
-            Vector3 mouseWorldPos = _mainCam.ScreenToWorldPoint(screenPos);
-            mouseWorldPos.z = 0;
+            
             shovelHover.transform.position = mouseWorldPos;
             //on click, check if we are over a plant and if we are, tell the tile its on that we destroyed it then destroy it
-            if (Mouse.current.leftButton.wasPressedThisFrame)
+            hitPlant = Physics2D.OverlapPoint(mouseWorldPos, shovelLayer);
+            if (hitPlant != null)
             {
                 hitPlant = Physics2D.OverlapPoint(mouseWorldPos, shovelLayer);
-                if (hitPlant != null)
+                if (Mouse.current.leftButton.wasPressedThisFrame)
                 {
                     Plant plantScript = hitPlant.GetComponent<Plant>();
                     plantScript.GetTileImOn().RemovePlant(plantScript);
                     Destroy(hitPlant.gameObject);
                     shoveling = false;
                     shovelHover.SetActive(false);
-
                 }
             }
         }
@@ -159,8 +160,11 @@ public class SeedPacketManager : MonoBehaviour
         return hoverPlantInstance;
     }
     
+    //set the planting state only if we arent shoveling
+    //if we are shoveling, we put the plant back and the plant needs to be clicked again
     public void SetHoverPlant(Sprite art, int index)
     {
+        
         if (shoveling)
         {
             shoveling = false;
@@ -173,7 +177,8 @@ public class SeedPacketManager : MonoBehaviour
         hoverPlantInstance.SetActive(true);
         planting = true;
     }
-
+    //set the shoveling state only if we arent shoveling
+    //if we are planting, we put the plant back and the shovel needs to be clicked again
     public void SetShovel()
     {
         if (planting)
