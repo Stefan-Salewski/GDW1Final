@@ -17,5 +17,5 @@ MonoBehaviour:
   cooldown: 5
   initialCooldown: 0
   icon: {fileID: -256329436847572505, guid: c8c46667328d0a94193df5a125c8bffe, type: 3}
-  prefab: {fileID: 9134497094413657605, guid: bf8180809d2dc984db3370d3a7c4f88f, type: 3}
+  prefab: {fileID: 514565174713350162, guid: d13dd3429d1e9db4a846847783867c99, type: 3}
   plantLayer: 1
