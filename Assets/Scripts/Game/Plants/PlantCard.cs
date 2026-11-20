@@ -24,8 +24,8 @@ public class PlantCard : MonoBehaviour
     private TextMeshProUGUI cardText, costText;
     [SerializeField]
     private GameObject cantAffordTint;
-    
-    
+
+    [SerializeField] private Image plantImageOnCard;
 
     public void Setup(PlantCardData data, int _index)
     {
@@ -38,9 +38,11 @@ public class PlantCard : MonoBehaviour
         plantLayer = data.plantLayer;
         //data.icon use later
         //temp text rem ove later
-        cardText.text = data.displayName;
+        //cardText.text = data.displayName;
+        costText.text = cost.ToString();
         cooldownSlider.maxValue = data.cooldown;
         cooldownSlider.value = data.initialCooldown;
+        plantImageOnCard.sprite = seedPacketArt;
     }
 
     public void Update()

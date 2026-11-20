@@ -15,10 +15,15 @@ public class Plant : MonoBehaviour
     [SerializeField]
     private PlantLayer plantLayer;
 
+   
+ 
     private GridTile tileImOn;
     void Start()
     {
-        
+        //plants that slightly extend over their tile vertically are fine, but if one placed higher is instantiaed first,
+        //the lower one draws under it, so we will set their order in the layer based on their y pos, i cant think of a better way
+        SpriteRenderer sr = GetComponent<SpriteRenderer>();
+        sr.sortingOrder = Mathf.RoundToInt(transform.position.y * -1f);
     }
 
     // Update is called once per frame
