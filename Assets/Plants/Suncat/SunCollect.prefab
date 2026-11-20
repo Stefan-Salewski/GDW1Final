@@ -81,7 +81,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 4
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
   m_Color: {r: 1, g: 0.9745827, b: 0, a: 1}
@@ -106,6 +106,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b23a8081ca331542a69c3ebde78a690, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  groundHeight: 0
+  xFlatSpeed: 0.075
 --- !u!58 &4517087947888388288
 CircleCollider2D:
   m_ObjectHideFlags: 0

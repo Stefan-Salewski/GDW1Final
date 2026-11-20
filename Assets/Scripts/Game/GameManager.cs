@@ -8,6 +8,8 @@ public class GameManager : MonoBehaviour
     [SerializeField]
     private TextMeshProUGUI sunText;
 
+    public Transform sunDestination;
+
     [SerializeField]
     private int sun;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
