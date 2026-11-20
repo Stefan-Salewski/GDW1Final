@@ -11,6 +11,11 @@ public class SunCollect : MonoBehaviour, IPointerClickHandler
 
     private Vector3 destination;
 
+    [SerializeField]
+    private float collectTime = 0.25f;
+
+    private Vector3 collectVelocity;
+    
     private bool collected = false;
     public void Setup(float _xVelocity, float _yVelocity, float _groundHeight, int _value)
     {
@@ -27,14 +32,24 @@ public class SunCollect : MonoBehaviour, IPointerClickHandler
     // Update is called once per frame
     void FixedUpdate()
     {
+        //in pvz the sun starts fast and slows down near the destination in the ui,
+        //this should mimic that
         if (collected)
         {
-            while (Vector3.Distance(transform.position, destination) > 0.01f)
+            Vector3 toTarget = destination - transform.position;
+
+            float distance = toTarget.magnitude;
+
+            //speed scales with distance
+            float speed = distance * 8f;
+
+            transform.Translate(toTarget.normalized * speed * Time.deltaTime, Space.World);
+
+            if (distance < 0.15f)
             {
-                Debug.Log("f");
-                transform.position = Vector3.MoveTowards(transform.position, destination, 0.00002f);
+                GameManager.Instance.addSun(sunValue);
+                Destroy(gameObject);
             }
-            Destroy(gameObject);
         } else if (transform.position.y <= groundHeight)
         {
             velocity.y = 0;
@@ -49,9 +64,13 @@ public class SunCollect : MonoBehaviour, IPointerClickHandler
     
     public void OnPointerClick(PointerEventData eventData)
     {
-        GameManager.Instance.addSun(sunValue);
         collected = true;
-        //Destroy(gameObject);
+
+        Vector3 toTarget = destination - transform.position;
+
+        float speed = toTarget.magnitude / collectTime;
+
+        collectVelocity = toTarget.normalized * speed;
     }
     
 }
