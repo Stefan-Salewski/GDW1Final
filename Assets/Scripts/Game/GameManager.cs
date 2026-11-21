@@ -16,7 +16,6 @@ public class GameManager : MonoBehaviour
     void Awake()
     {
         Instance = this;
-        sun = 300;
         sunText.text = sun.ToString();
     }
 

@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class SunCollect : MonoBehaviour, IPointerClickHandler
+public class SunCollect : MonoBehaviour, IPointerDownHandler
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private int sunValue;
@@ -16,13 +16,14 @@ public class SunCollect : MonoBehaviour, IPointerClickHandler
 
     private Vector3 collectVelocity;
     
-    private bool collected = false;
-    public void Setup(float _xVelocity, float _yVelocity, float _groundHeight, int _value)
+    private bool collected = false, useGravity;
+    public void Setup(float _xVelocity, float _yVelocity, float _groundHeight, int _value, bool gravity)
     {
         sunValue = _value;
         velocity.x = _xVelocity;
         velocity.y = _yVelocity;
         groundHeight = _groundHeight;
+        useGravity = gravity;
     }
     void Start()
     {
@@ -45,7 +46,7 @@ public class SunCollect : MonoBehaviour, IPointerClickHandler
 
             transform.Translate(toTarget.normalized * speed * Time.deltaTime, Space.World);
 
-            if (distance < 0.15f)
+            if (distance < 0.3f)
             {
                 GameManager.Instance.addSun(sunValue);
                 Destroy(gameObject);
@@ -57,12 +58,15 @@ public class SunCollect : MonoBehaviour, IPointerClickHandler
         } else 
         {
             transform.Translate(new Vector3(velocity.x, velocity.y, 0f) * Time.fixedDeltaTime);
-            velocity.y -= 9.81f * Time.fixedDeltaTime;
+            if (useGravity)
+            {
+                velocity.y -= 9.81f * Time.fixedDeltaTime;
+            }
         }
         
     }
     
-    public void OnPointerClick(PointerEventData eventData)
+    public void OnPointerDown(PointerEventData eventData)
     {
         collected = true;
 

@@ -225,6 +225,7 @@ MonoBehaviour:
   initialCooldown: 7
   cooldown: 24
   sunValue: 25
+  useGravity: 1
 --- !u!1 &1155173059194061237
 GameObject:
   m_ObjectHideFlags: 0
