@@ -1,4 +1,6 @@
+using System.Diagnostics;
 using UnityEngine;
+using Debug = UnityEngine.Debug;
 
 //roof not in consideration, so intention of doing plant pots
 //probably wouldnt be hard to change this to work with it tho
@@ -19,7 +21,7 @@ public class GridTile : MonoBehaviour
     private Plant basePlant;
     private Plant mainPlant;
     private Plant coverPlant;
-
+    
     //all the cases
     //if the tile is water and all 3 plants tiles are empty, return true for base plants
     //if the tile is water and has a base plant(lilypad), return true for main and cover plants
@@ -104,6 +106,8 @@ public class GridTile : MonoBehaviour
                 return;
         }
     }
+    
+    
     
     public int getRow()
     {
