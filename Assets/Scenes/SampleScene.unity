@@ -314,6 +314,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d122ca02eaaa01443a64016c83021b3c, type: 2}
   - {fileID: 11400000, guid: 91f411abb98ad214ea9a28387b73e0b5, type: 2}
   - {fileID: 11400000, guid: b9b2fdbeda9b2a64fb80f76d9620fb05, type: 2}
+  - {fileID: 11400000, guid: 4b81625bbef06ba42be479f7634e3922, type: 2}
   plantCards: []
   plantCardTemplate: {fileID: 7791551917784267497, guid: 2180e4dc656667742a379ed85e924408, type: 3}
   seedPackHolderTransform: {fileID: 1124324739}
@@ -2062,7 +2063,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   sunText: {fileID: 1623053955}
   sunDestination: {fileID: 974868628}
-  sun: 500
+  sun: 50
 --- !u!4 &779635087
 Transform:
   m_ObjectHideFlags: 0

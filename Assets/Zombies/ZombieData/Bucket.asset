@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Bucket
   m_EditorClassIdentifier: Assembly-CSharp::ZombieData
   Name: Bucket Head Zombie
-  prefab: {fileID: 91795514628243976, guid: 17a85b4a9ae29854b9350369d8fe11c3, type: 3}
+  prefab: {fileID: 91795514628243976, guid: 8ff5e6c84af1160438245934f61f9c59, type: 3}
   points: 4
   weight: 1000

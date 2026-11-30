@@ -16,7 +16,7 @@ public class ZombieSpawner : MonoBehaviour
         for (int i = 0; i < zombiesToSpawn.Count; i++)
         {
             int randomNumber = Random.Range(0, 5);
-            GameObject zombie = Instantiate(zombies[0].prefab, spawnPoints[randomNumber].position, spawnPoints[randomNumber].rotation);
+            GameObject zombie = Instantiate(zombiesToSpawn[i].prefab, spawnPoints[randomNumber].position, spawnPoints[randomNumber].rotation);
             zombie.GetComponent<Zombie>().Setup(randomNumber);
         }
     }
@@ -31,7 +31,7 @@ public class ZombieSpawner : MonoBehaviour
     //add the selected zombie to the list
     //subtract the points it costed from the remaining allocated points
     //recursivly call this function until we have a full wave of zombies
-    List<ZombieData> CreateZombieWave(List<ZombieData> zombieBag, List<ZombieData> _zombies, int _pointAllocation)
+    public List<ZombieData> CreateZombieWave(List<ZombieData> zombieBag, List<ZombieData> _zombies, int _pointAllocation)
     {
         if (_pointAllocation <= 0)
             return _zombies;

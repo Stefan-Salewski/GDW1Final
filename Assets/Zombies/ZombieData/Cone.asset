@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Cone
   m_EditorClassIdentifier: Assembly-CSharp::ZombieData
   Name: Cone Head Zombie
-  prefab: {fileID: 91795514628243976, guid: 17a85b4a9ae29854b9350369d8fe11c3, type: 3}
+  prefab: {fileID: 91795514628243976, guid: 5b564bc7a0fc98340891261f6ac9582b, type: 3}
   points: 2
   weight: 2000
