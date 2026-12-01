@@ -24,4 +24,9 @@ public class Armor : MonoBehaviour
     {
         health += amount;
     }
+
+    public float getHealth()
+    {
+        return health;
+    }
 }

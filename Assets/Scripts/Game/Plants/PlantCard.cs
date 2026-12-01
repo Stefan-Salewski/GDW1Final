@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class PlantCard : MonoBehaviour
+public class PlantCard : MonoBehaviour, IPointerDownHandler
 {
    
     private float cooldown, currentCooldown;
@@ -103,5 +103,10 @@ public class PlantCard : MonoBehaviour
     public PlantLayer GetPlantLayer()
     {
         return plantLayer;
+    }
+    
+    public void OnPointerDown(PointerEventData eventData)
+    {
+        BuyPlant();
     }
 }

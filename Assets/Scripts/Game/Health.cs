@@ -39,5 +39,11 @@ public class Health : MonoBehaviour
     {
         health += amount;
     }
+
+    public float getHealth()
+    {
+        return health;
+    }
+    
     
 }
