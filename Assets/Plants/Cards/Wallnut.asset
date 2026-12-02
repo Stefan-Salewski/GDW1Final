@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Fat Cat
   sunCost: 50
   cooldown: 20
-  initialCooldown: 15
-  icon: {fileID: -7538439290028722043, guid: af1de2a4ed950214e93f9ae6d4ea1bcb, type: 3}
-  prefab: {fileID: 7852684960721412151, guid: 6f9bd579c56c82f41b52bd8cfb1a7531, type: 3}
+  initialCooldown: 0
+  icon: {fileID: -2229636572688377600, guid: 416fc55f1bfe1cb409d449824c8dfe59, type: 3}
+  prefab: {fileID: 6667042777473966678, guid: 6754d3dc83169ea4eb71e07a3c9eae41, type: 3}
   plantLayer: 1

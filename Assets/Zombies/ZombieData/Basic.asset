@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Basic
   m_EditorClassIdentifier: Assembly-CSharp::ZombieData
   Name: Basic Zombie
-  prefab: {fileID: 91795514628243976, guid: 17a85b4a9ae29854b9350369d8fe11c3, type: 3}
+  prefab: {fileID: 5218907488253908773, guid: ceb46c4bc0f2bb343af385ce0ca09ecf, type: 3}
   points: 1
   weight: 4000

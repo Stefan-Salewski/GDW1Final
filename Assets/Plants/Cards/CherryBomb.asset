@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Yarn Bomb
   sunCost: 150
   cooldown: 50
-  initialCooldown: 30
-  icon: {fileID: -2413806693520163455, guid: d737faf6f60292f4687e87fa98952288, type: 3}
-  prefab: {fileID: 7852684960721412151, guid: 24075dbc6a25c4f4fadb3e5e097c3ccb, type: 3}
+  initialCooldown: 0
+  icon: {fileID: 21300000, guid: 491f5f69afffc2943a81af30ad62f733, type: 3}
+  prefab: {fileID: 3728576753188546393, guid: e0a6bff730a9dd046adcaf377e0a080c, type: 3}
   plantLayer: 1

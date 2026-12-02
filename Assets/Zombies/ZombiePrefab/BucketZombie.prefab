@@ -163,6 +163,9 @@ MonoBehaviour:
   currentCooldown: 0.5
   chilledTimer: 0
   chillMultiplier: 0.5
+  plantLayer:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!114 &-7115293504823725349
 MonoBehaviour:
   m_ObjectHideFlags: 0

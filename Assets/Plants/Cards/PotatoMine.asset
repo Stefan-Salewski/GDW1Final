@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Rat Trap
   sunCost: 25
   cooldown: 30
-  initialCooldown: 10
+  initialCooldown: 0
   icon: {fileID: -7376403873830790529, guid: 4311dbf04e6f2254abd7b13b4c751275, type: 3}
-  prefab: {fileID: 7852684960721412151, guid: 23cc840fb9086624689d1f4f0670d6dd, type: 3}
+  prefab: {fileID: 2148490142960672571, guid: 5fe6e6067ca178642b27e260b064ec17, type: 3}
   plantLayer: 1

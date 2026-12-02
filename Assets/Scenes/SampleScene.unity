@@ -2318,7 +2318,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   sunText: {fileID: 1623053955}
   sunDestination: {fileID: 974868628}
-  sun: 50
+  sun: 500
   zombieBag:
   - {fileID: 11400000, guid: 698ac219767a27949ad6ad827b427bdf, type: 2}
   - {fileID: 11400000, guid: c8ac4cde42a37f14999e77ba7247c85f, type: 2}

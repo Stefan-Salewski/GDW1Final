@@ -2,10 +2,12 @@ using UnityEngine;
 public enum PotatoMineState
 {
     unarmed,
-    armed
+    armed // 1
 }
 public class PotatoMine : MonoBehaviour
 {
+    [SerializeField]
+    Animator animator;
     [SerializeField]
     private float armingTime;
     PotatoMineState state = PotatoMineState.unarmed;
@@ -16,7 +18,7 @@ public class PotatoMine : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        animator.SetInteger("State", (int)state);
     }
 
     // Update is called once per frame
@@ -28,6 +30,8 @@ public class PotatoMine : MonoBehaviour
             if (armingTime <= 0)
             {
                 state = PotatoMineState.armed;
+                animator.SetInteger("State", (int)state);
+                
             }
         }
     }
@@ -40,7 +44,10 @@ public class PotatoMine : MonoBehaviour
             {
                 Instakill instakill = Instantiate(explosion, transform.position, transform.rotation).GetComponent<Instakill>();
                 instakill.Setup(explosionSizeX,explosionSizeY, damage);
-                Destroy(gameObject);
+                state = PotatoMineState.unarmed;
+                animator.SetInteger("State", (int)state);
+                //play sound here
+                Destroy(gameObject, 0.2f);
             }
         }
     }

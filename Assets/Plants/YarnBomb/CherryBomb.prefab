@@ -44,6 +44,9 @@ GameObject:
   - component: {fileID: 8005215300977254834}
   - component: {fileID: 5476754046834405262}
   - component: {fileID: 8461858094980278516}
+  - component: {fileID: 3591419444871412757}
+  - component: {fileID: 6511384463478152136}
+  - component: {fileID: 2120915586047553418}
   m_Layer: 0
   m_Name: CherryBomb
   m_TagString: Untagged
@@ -61,7 +64,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -0.72, y: 0.4, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.15, y: 0.15, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2636022543118553959}
@@ -173,6 +176,65 @@ MonoBehaviour:
   m_AlwaysUpdate: 1
   m_AutoRebind: 0
   m_BoundsMode: 0
+--- !u!114 &3591419444871412757
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3728576753188546393}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0effe6998bbd69044a9aa6a4f2097f67, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Plant
+  plantLayer: 1
+  row: 0
+--- !u!114 &6511384463478152136
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3728576753188546393}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 179ee13f70f1e6c4da1ab92ac8bc26e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
+  health: 300
+  onDeath:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 3591419444871412757}
+        m_TargetAssemblyTypeName: Plant, Assembly-CSharp
+        m_MethodName: Death
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &2120915586047553418
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3728576753188546393}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0325a4f48326aa5489e10996fe5c54c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Cherrybomb
+  armingTime: 1.5
+  explosion: {fileID: 4871196089245735334, guid: ff08884303e66954e8bdef6d2c20fb7e, type: 3}
+  explosionSizeX: 4
+  explosionSizeY: 4.5
+  damage: 1500
 --- !u!1 &5255655332831228254
 GameObject:
   m_ObjectHideFlags: 0

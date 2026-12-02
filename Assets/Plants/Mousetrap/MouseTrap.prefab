@@ -14,9 +14,10 @@ GameObject:
   - component: {fileID: 6898101073095393452}
   - component: {fileID: 6679198364667155715}
   - component: {fileID: 2429635666012591052}
+  - component: {fileID: 1385240789687436381}
   m_Layer: 0
   m_Name: MouseTrap
-  m_TagString: Untagged
+  m_TagString: Plant
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -196,11 +197,34 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0711b6fb29189a84d98b95da2bdf5a49, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PotatoMine
+  animator: {fileID: 1385240789687436381}
   armingTime: 15
   explosion: {fileID: 4871196089245735334, guid: ff08884303e66954e8bdef6d2c20fb7e, type: 3}
   explosionSizeX: 1.5
   explosionSizeY: 1
   damage: 1500
+--- !u!95 &1385240789687436381
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2148490142960672571}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 8ae8813009c8e1a4e9afac310a5df569, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &3008346877975175038
 GameObject:
   m_ObjectHideFlags: 0

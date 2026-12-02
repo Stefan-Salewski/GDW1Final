@@ -46,9 +46,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d8c01f2b2094fd4c8aee3e4d3aff7c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GridTile
-  plantable: 1
   row: 0
   column: 0
+  terrainType: 0
 --- !u!212 &4218687911246172047
 SpriteRenderer:
   serializedVersion: 3

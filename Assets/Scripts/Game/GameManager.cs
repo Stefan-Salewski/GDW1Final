@@ -112,14 +112,13 @@ public class GameManager : MonoBehaviour
     {
         if (!Intermission)
         {
-            Debug.Log($"Wave: {wave} Health: {zombieWaves[wave].waveHealth}/{zombieWaves[wave].maxWaveHealth}");
             currentCooldown -= Time.deltaTime;
             //send in the next wave
             //PVZ has 2 conditions to send in the next wave, one being a timer, currentCooldown
             //The other is known as the 50% rule
             //The wave keeps track of how much health it has, the zomibes health + their armor health
             //If the player does 50% of the waves health or more, the next wave is immediatly sent
-            if (currentCooldown <= 0|| zombieWaves[wave-1].waveHealth <= zombieWaves[wave-1].maxWaveHealth * 0.5f)
+            if (currentCooldown <= 0 || zombieWaves[wave-1].waveHealth <= zombieWaves[wave-1].maxWaveHealth * 0.5f)
             {
                 currentCooldown = waveCooldown;
                 for (int i = 0; i < zombieWaves[wave].zombies.Count; i++)
