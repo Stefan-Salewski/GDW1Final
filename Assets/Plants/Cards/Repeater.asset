@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5aead391f80fd1b4ebe9e0b6853db119, type: 3}
+  m_Name: Repeater
+  m_EditorClassIdentifier: Assembly-CSharp::PlantCardData
+  displayName: Repeater
+  sunCost: 200
+  cooldown: 7
+  initialCooldown: 0
+  icon: {fileID: -1731964075387253349, guid: 8f1c900073dcc4748ba79d890c0b483b, type: 3}
+  prefab: {fileID: 9134497094413657605, guid: e7995f3ba37562541bc33d2c568a0acb, type: 3}
+  plantLayer: 1
