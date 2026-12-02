@@ -1,11 +1,12 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 [System.Serializable]
 public class ZombieWave
 {
-    public float waveHealth;
+    public float waveHealth, maxWaveHealth;
     public bool bigWave = false;
     public List<ZombieData> zombies;
 }
@@ -38,7 +39,9 @@ public class GameManager : MonoBehaviour
     private int wave = 0, totalWaveCount;
     [SerializeField] 
     private float currentCooldown = 15f, waveCooldown = 28f;
-    
+
+    [SerializeField] private Slider waveProgressSlider;
+    public bool Intermission = false;
     
     
     void Awake()
@@ -46,6 +49,7 @@ public class GameManager : MonoBehaviour
         Instance = this;
         sunText.text = sun.ToString();
         zombieWaves = Create20Waves(totalWaveCount);
+        waveProgressSlider.maxValue = 19;
     }
 
     public int getSun()
@@ -90,11 +94,12 @@ public class GameManager : MonoBehaviour
 
         foreach (ZombieData _zombie in newWave.zombies)
         {
-           newWave.waveHealth += _zombie.prefab.GetComponent<Health>().getHealth();
+           newWave.maxWaveHealth += _zombie.prefab.GetComponent<Health>().getHealth();
            if (_zombie.prefab.TryGetComponent(out Armor armor))
            {
-               newWave.waveHealth += armor.getHealth();
+               newWave.maxWaveHealth += armor.getHealth();
            }
+           newWave.waveHealth = newWave.maxWaveHealth;
         }
         _zombieWave.Add(newWave);
     }
@@ -105,23 +110,35 @@ public class GameManager : MonoBehaviour
 
     void Update()
     {
-        currentCooldown -= Time.deltaTime;
-        if (currentCooldown <= 0)
+        if (!Intermission)
         {
-            currentCooldown = waveCooldown;
-            for (int i = 0; i < zombieWaves[wave].zombies.Count; i++)
+            Debug.Log($"Wave: {wave} Health: {zombieWaves[wave].waveHealth}/{zombieWaves[wave].maxWaveHealth}");
+            currentCooldown -= Time.deltaTime;
+            //send in the next wave
+            //PVZ has 2 conditions to send in the next wave, one being a timer, currentCooldown
+            //The other is known as the 50% rule
+            //The wave keeps track of how much health it has, the zomibes health + their armor health
+            //If the player does 50% of the waves health or more, the next wave is immediatly sent
+            if (currentCooldown <= 0|| zombieWaves[wave-1].waveHealth <= zombieWaves[wave-1].maxWaveHealth * 0.5f)
             {
-                int randomNumber = Random.Range(0, 5);
-                GameObject zombie = Instantiate(zombieWaves[wave].zombies[i].prefab, spawnPoints[randomNumber].position, spawnPoints[randomNumber].rotation);
-                zombie.GetComponent<Zombie>().Setup(randomNumber);
-            }
-
-            totalWaveCount++;
-            wave++;
-            if (wave > 19)
-            {
-                wave = 0;
-                zombieWaves = Create20Waves(totalWaveCount);
+                currentCooldown = waveCooldown;
+                for (int i = 0; i < zombieWaves[wave].zombies.Count; i++)
+                {
+                    int randomNumber = Random.Range(0, 5);
+                    GameObject zombie = Instantiate(zombieWaves[wave].zombies[i].prefab, spawnPoints[randomNumber].position, spawnPoints[randomNumber].rotation);
+                    zombie.GetComponent<Zombie>().Setup(randomNumber, zombieWaves[wave]);
+                }
+                waveProgressSlider.value = wave;
+                totalWaveCount++;
+                wave++;
+                if (wave > 19)
+                {
+                    //TODO add powerup selection
+                    wave = 0;
+                    waveProgressSlider.value = wave;
+                    zombieWaves = Create20Waves(totalWaveCount);
+                    Intermission = true;
+                }
             }
         }
     }

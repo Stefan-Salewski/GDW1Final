@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using Unity.VisualScripting;
 using UnityEngine;
+using Debug = UnityEngine.Debug;
 
 public enum ZombieState
 {
@@ -10,54 +11,91 @@ public enum ZombieState
 
 public class Zombie : MonoBehaviour
 {
+    [SerializeField] 
+    SpriteRenderer spriteRenderer;
+    [SerializeField] 
+    private bool chilled;
     [SerializeField]
-    private float moveSpeed, direction, biteCooldown, currentCooldown;
+    private float moveSpeed, direction, biteCooldown, currentCooldown, chilledTimer, chillMultiplier;
     public int Lane { get; private set; }
     ZombieState state = ZombieState.Walking;
+    private ZombieWave myWave;
+
+    private Health eatingPlantHealth;
     
-    
-    Health eatingPlantHealth;
-    
-    public void Setup(int lane)
+    public void Setup(int lane, ZombieWave wave)
     {
         Lane = lane;
         LaneManager.Instance.Register(this);
+        myWave = wave;
     }
 
     void Update()
     {
+        if (chilled)
+        {
+            chilledTimer -= Time.deltaTime;
+            if (chilledTimer <= 0f)
+            {
+                spriteRenderer.color = Color.white;
+                chilled = false;
+            }
+        }
+        
         switch(state)
         {
             case ZombieState.Walking:
-                transform.Translate(new Vector3((moveSpeed * Time.deltaTime) * direction, 0f, 0f));
+                if (chilled)
+                {
+                    transform.Translate(new Vector3(((moveSpeed * chillMultiplier) * Time.deltaTime) * direction, 0f, 0f));
+                }
+                else
+                {
+                    transform.Translate(new Vector3((moveSpeed * Time.deltaTime) * direction, 0f, 0f));    
+                }
                 return;
             case ZombieState.Eating:
-                currentCooldown -= Time.deltaTime;
+                if (chilled)
+                {
+                    currentCooldown -= Time.deltaTime * chillMultiplier;
+                }
+                else
+                {
+                    currentCooldown -= Time.deltaTime;
+                }
+                
                 if (currentCooldown <= 0f)
                 {
                     eatingPlantHealth.TakeDamage(50f);
                     currentCooldown = biteCooldown;
                 }
-                 
                 //TODO
                 return;
         }
     }
+
+    public void Chill()
+    {
+        Debug.Log("Chilled");
+        chilled = true;
+        spriteRenderer.color = Color.dodgerBlue;
+        chilledTimer = 10f;
+    }
     
+    [SerializeField] private LayerMask plantLayer;
+
     private void OnTriggerEnter2D(Collider2D other)
     {
-        //stops the same projectile from hitting multiple zombies
-        if (other.tag == "Plant")
+        if (other.CompareTag("Plant"))
         {
             eatingPlantHealth = other.GetComponent<Health>();
             state = ZombieState.Eating;
         }
     }
-    
+
     private void OnTriggerStay2D(Collider2D other)
     {
-        //stops the same projectile from hitting multiple zombies
-        if (other.tag == "Plant")
+        if (other.CompareTag("Plant"))
         {
             if (eatingPlantHealth == null)
             {
@@ -66,12 +104,18 @@ public class Zombie : MonoBehaviour
             state = ZombieState.Eating;
         }
     }
-    
+
     private void OnTriggerExit2D(Collider2D other)
     {
-        eatingPlantHealth = null;
-        currentCooldown = biteCooldown;
-        state = ZombieState.Walking;
+        if (other.CompareTag("Plant"))
+        {
+            if (eatingPlantHealth != null && other.gameObject == eatingPlantHealth.gameObject)
+            {
+                eatingPlantHealth = null;
+                currentCooldown = biteCooldown;
+                state = ZombieState.Walking;
+            }
+        }
     }
 
     
@@ -79,5 +123,10 @@ public class Zombie : MonoBehaviour
     {
         if (LaneManager.Instance != null)
             LaneManager.Instance.Unregister(this);
+    }
+
+    public void HealthChanged(float Health)
+    {
+        myWave.waveHealth -=  Health;
     }
 }

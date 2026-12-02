@@ -5,7 +5,9 @@ public class LaneManager : MonoBehaviour
 {
     public static LaneManager Instance { get; private set; }
 
-    [SerializeField] private int laneCount = 5;
+    [SerializeField] 
+    private int laneCount = 5;
+    [SerializeField]
     private List<Zombie>[] lanes;
 
     //keep track of all the lanes here
@@ -43,5 +45,19 @@ public class LaneManager : MonoBehaviour
                 return true;
         }
         return false;
+    }
+
+    //return the number of alive zombies
+    public int ZombiesAlive()
+    {
+        int zombies = 0;
+        for (int i = 0; i < laneCount; i++)
+        {
+            foreach (Zombie zombie in lanes[i])
+            {
+                zombies++;
+            }
+        }
+        return zombies;
     }
 }

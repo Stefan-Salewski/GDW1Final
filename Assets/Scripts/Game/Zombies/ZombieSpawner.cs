@@ -6,20 +6,6 @@ public class ZombieSpawner : MonoBehaviour
     [SerializeField] private List<ZombieData> zombies, testList;
 
     [SerializeField] private Transform[] spawnPoints;
-    
-    [ContextMenu("Test Random Zombie")]
-    void TestRandomZombie()
-    {
-        List<ZombieData> zombiesToSpawn = new List<ZombieData>();
-        zombiesToSpawn = CreateZombieWave(new List<ZombieData>(zombies), zombiesToSpawn, Random.Range(1, 21));
-
-        for (int i = 0; i < zombiesToSpawn.Count; i++)
-        {
-            int randomNumber = Random.Range(0, 5);
-            GameObject zombie = Instantiate(zombiesToSpawn[i].prefab, spawnPoints[randomNumber].position, spawnPoints[randomNumber].rotation);
-            zombie.GetComponent<Zombie>().Setup(randomNumber);
-        }
-    }
 
     //recursion time
     //take in a zombie bag, an empty list and the total points the wave can have

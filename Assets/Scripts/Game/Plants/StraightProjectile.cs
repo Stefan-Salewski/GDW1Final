@@ -6,7 +6,8 @@ public class StraightProjectile : MonoBehaviour
     [SerializeField] private float moveSpeed = 8f;
     [SerializeField] private float lifetime = 5f; // safety net so missed shots don't live forever
     
-    private bool hasHit;
+    [SerializeField]
+    private bool hasHit, chill;
 
     private void Start()
     {
@@ -31,10 +32,17 @@ public class StraightProjectile : MonoBehaviour
         if (other.tag == "Zombie")
         {
             Health otherHealth = other.GetComponentInParent<Health>();
-            if (otherHealth == null) return;
+            
 
+            if (otherHealth == null) return;
             hasHit = true;
             otherHealth.TakeDamage(damage);
+            if (chill)
+            {
+                Zombie zombie = other.GetComponentInParent<Zombie>();
+                Debug.Log(zombie);
+                zombie.Chill();
+            }
             Destroy(gameObject);
         }
     }

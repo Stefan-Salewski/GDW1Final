@@ -29,7 +29,8 @@ public class StraightShooter : MonoBehaviour
 
         if (currentCooldown <= 0f && !isFiring && LaneManager.Instance.HasZombieAhead(plantScript.getRow(), transform.position.x))
         {
-            currentCooldown = cooldown;
+            //the cooldown gets between +/- 5%, makes the attacking plants more interesting to watch
+            currentCooldown = Random.Range(cooldown * 0.95f,cooldown * 1.05f);
             StartCoroutine(FireBurst());
         }
     }

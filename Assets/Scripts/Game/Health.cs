@@ -1,5 +1,8 @@
+using System;
 using UnityEngine;
 using UnityEngine.Events;
+
+[System.Serializable]
 
 public class Health : MonoBehaviour
 {
@@ -7,12 +10,16 @@ public class Health : MonoBehaviour
     private float health;
     public UnityEvent onDeath;
     private Armor armor;
-    
+    private Zombie zombie;
     private void Awake()
     {
         if (armor == null)
         {
             armor = GetComponentInChildren<Armor>();
+        }
+        if (zombie == null)
+        {
+            zombie = GetComponentInChildren<Zombie>();
         }
     }
     
@@ -33,11 +40,17 @@ public class Health : MonoBehaviour
             onDeath?.Invoke();
             Destroy(gameObject);
         }
+
+        if (zombie != null)
+        {
+            zombie.HealthChanged(amount);
+        }
     }
 
     public void Heal(float amount)
     {
         health += amount;
+
     }
 
     public float getHealth()
