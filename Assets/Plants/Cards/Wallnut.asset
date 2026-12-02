@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5aead391f80fd1b4ebe9e0b6853db119, type: 3}
+  m_Name: Wallnut
+  m_EditorClassIdentifier: Assembly-CSharp::PlantCardData
+  displayName: Fat Cat
+  sunCost: 50
+  cooldown: 20
+  initialCooldown: 15
+  icon: {fileID: -7538439290028722043, guid: af1de2a4ed950214e93f9ae6d4ea1bcb, type: 3}
+  prefab: {fileID: 7852684960721412151, guid: 6f9bd579c56c82f41b52bd8cfb1a7531, type: 3}
+  plantLayer: 1
