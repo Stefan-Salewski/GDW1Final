@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 819718394460629418}
   - component: {fileID: 6898101073095393452}
   - component: {fileID: 6679198364667155715}
+  - component: {fileID: 2429635666012591052}
   m_Layer: 0
   m_Name: MouseTrap
   m_TagString: Untagged
@@ -30,7 +31,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.11, y: 0.11, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7068691745619639293}
@@ -136,6 +137,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Plant
   plantLayer: 1
+  row: 0
 --- !u!61 &6679198364667155715
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -182,6 +184,23 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 12, y: 12}
   m_EdgeRadius: 0
+--- !u!114 &2429635666012591052
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2148490142960672571}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0711b6fb29189a84d98b95da2bdf5a49, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PotatoMine
+  armingTime: 15
+  explosion: {fileID: 4871196089245735334, guid: ff08884303e66954e8bdef6d2c20fb7e, type: 3}
+  explosionSizeX: 1.5
+  explosionSizeY: 1
+  damage: 1500
 --- !u!1 &3008346877975175038
 GameObject:
   m_ObjectHideFlags: 0
