@@ -8,4 +8,5 @@ public class PlantCardData : ScriptableObject
     public float cooldown, initialCooldown;
     public Sprite icon;
     public GameObject prefab;
+    public PlantLayer plantLayer;
 }

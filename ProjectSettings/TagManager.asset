@@ -3,7 +3,9 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 3
-  tags: []
+  tags:
+  - Plant
+  - Zombie
   layers:
   - Default
   - TransparentFX
@@ -12,12 +14,12 @@ TagManager:
   - Water
   - UI
   - Tile
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
+  - Plant
+  - Row1
+  - Row2
+  - Row3
+  - Row4
+  - Row5
   - 
   - 
   - 
