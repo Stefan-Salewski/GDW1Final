@@ -9,4 +9,5 @@ public class PlantCardData : ScriptableObject
     public Sprite icon;
     public GameObject prefab;
     public PlantLayer plantLayer;
+    public Vector3 imageCardScale = new Vector3(1,1,1);
 }

@@ -82,10 +82,10 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 100
+  m_SortingOrder: 5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 0, g: 1, b: 0.08090764, a: 1}
+  m_Sprite: {fileID: -295110036334896495, guid: b9ea480f27518d547a1992fa49f60b7c, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -110,6 +110,9 @@ MonoBehaviour:
   damage: 20
   moveSpeed: 8
   lifetime: 6
+  explosion: {fileID: 4871196089245735334, guid: ff08884303e66954e8bdef6d2c20fb7e, type: 3}
+  hasHit: 0
+  chill: 0
 --- !u!58 &8845541250674701513
 CircleCollider2D:
   m_ObjectHideFlags: 0

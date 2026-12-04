@@ -16,6 +16,7 @@ MonoBehaviour:
   sunCost: 175
   cooldown: 5
   initialCooldown: 0
-  icon: {fileID: 5834762089150411218, guid: d1566bbf23c80f64fa1cdb237bb056c2, type: 3}
-  prefab: {fileID: 9134497094413657605, guid: b4775a7ac34923347a2ece852b544507, type: 3}
+  icon: {fileID: -2517200022345503450, guid: a8769732b1897ed428332343c3d1b46e, type: 3}
+  prefab: {fileID: 2427078392435204005, guid: 8710f98f8d15ad84b8a170f195cccc7c, type: 3}
   plantLayer: 1
+  imageCardScale: {x: 1, y: 1, z: 1}

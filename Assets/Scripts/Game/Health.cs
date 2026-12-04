@@ -7,12 +7,15 @@ using UnityEngine.Events;
 public class Health : MonoBehaviour
 {
     [SerializeField]
-    private float health;
+    private float health, maxHealth;
     public UnityEvent onDeath;
     private Armor armor;
     private Zombie zombie;
+
+    [SerializeField] private GameObject healingParticles;
     private void Awake()
     {
+        maxHealth = health;
         if (armor == null)
         {
             armor = GetComponentInChildren<Armor>();
@@ -49,8 +52,15 @@ public class Health : MonoBehaviour
 
     public void Heal(float amount)
     {
+        if (health < maxHealth)
+        {
+            Destroy(Instantiate(healingParticles, transform.position, transform.rotation), 0.5f);
+        }
         health += amount;
-
+        if (health > maxHealth)
+        {
+            health = maxHealth;
+        }
     }
 
     public float getHealth()
@@ -58,5 +68,8 @@ public class Health : MonoBehaviour
         return health;
     }
     
-    
+    public float getMaxHealth()
+    {
+        return maxHealth;
+    }
 }

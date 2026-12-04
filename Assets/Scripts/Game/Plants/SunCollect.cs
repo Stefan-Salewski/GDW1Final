@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -9,8 +10,13 @@ public class SunCollect : MonoBehaviour, IPointerDownHandler
     [SerializeField]
     private float groundHeight, xFlatSpeed;
 
+    [SerializeField] AudioSource sunCollectSound;
+    
     private Vector3 destination;
 
+    [SerializeField]
+    private Transform sunLayer1, sunLayer2;
+    
     [SerializeField]
     private float collectTime = 0.25f;
 
@@ -28,6 +34,17 @@ public class SunCollect : MonoBehaviour, IPointerDownHandler
     void Start()
     {
         destination = GameManager.Instance.sunDestination.position;
+        Destroy(gameObject, 12f);
+    }
+
+    private void Update()
+    {
+        if (GameManager.Instance.Intermission || GameManager.Instance.gameOver)
+        {
+            Destroy(gameObject);
+        }
+        sunLayer1.Rotate(0f, 0f, 7 * Time.deltaTime);
+        sunLayer2.Rotate(0f, 0f, -5 * Time.deltaTime);
     }
 
     // Update is called once per frame
@@ -68,12 +85,10 @@ public class SunCollect : MonoBehaviour, IPointerDownHandler
     
     public void OnPointerDown(PointerEventData eventData)
     {
+        sunCollectSound.PlayOneShot(sunCollectSound.clip);
         collected = true;
-
         Vector3 toTarget = destination - transform.position;
-
         float speed = toTarget.magnitude / collectTime;
-
         collectVelocity = toTarget.normalized * speed;
     }
     

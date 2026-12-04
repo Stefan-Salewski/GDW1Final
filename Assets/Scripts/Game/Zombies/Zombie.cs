@@ -11,15 +11,20 @@ public enum ZombieState
 
 public class Zombie : MonoBehaviour
 {
+    [SerializeField]
+    Animator animator;
     [SerializeField] 
     SpriteRenderer spriteRenderer;
     [SerializeField] 
     private bool chilled;
     [SerializeField]
-    private float moveSpeed, direction, biteCooldown, currentCooldown, chilledTimer, chillMultiplier;
+    private float moveSpeed, direction, biteCooldown, currentCooldown, chilledTimer, chillMultiplier, chirpCooldown = 3f, currentChirpCooldown;
     public int Lane { get; private set; }
     ZombieState state = ZombieState.Walking;
     private ZombieWave myWave;
+    
+    [SerializeField] private AudioSource _source;
+    [SerializeField] private AudioClip[] sounds;
 
     private Health eatingPlantHealth;
     
@@ -45,6 +50,7 @@ public class Zombie : MonoBehaviour
         switch(state)
         {
             case ZombieState.Walking:
+                animator.SetInteger("State", (int)state);
                 if (chilled)
                 {
                     transform.Translate(new Vector3(((moveSpeed * chillMultiplier) * Time.deltaTime) * direction, 0f, 0f));
@@ -53,8 +59,20 @@ public class Zombie : MonoBehaviour
                 {
                     transform.Translate(new Vector3((moveSpeed * Time.deltaTime) * direction, 0f, 0f));    
                 }
+                currentChirpCooldown -= Time.deltaTime;
+                if (currentChirpCooldown <= 0f)
+                {
+                    int num = Random.Range(0, 100);
+                    if (num < 2)
+                    {
+                        _source.PlayOneShot(sounds[0]);
+                    }
+                    currentChirpCooldown = chirpCooldown;
+                }
+                
                 return;
             case ZombieState.Eating:
+                animator.SetInteger("State", (int)state);
                 if (chilled)
                 {
                     currentCooldown -= Time.deltaTime * chillMultiplier;
@@ -67,6 +85,7 @@ public class Zombie : MonoBehaviour
                 if (currentCooldown <= 0f)
                 {
                     eatingPlantHealth.TakeDamage(50f);
+                    _source.PlayOneShot(sounds[1]);
                     currentCooldown = biteCooldown;
                 }
                 //TODO

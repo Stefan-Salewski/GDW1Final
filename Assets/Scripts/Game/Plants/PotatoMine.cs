@@ -15,6 +15,8 @@ public class PotatoMine : MonoBehaviour
     private GameObject explosion;
     [SerializeField]
     private float explosionSizeX, explosionSizeY, damage;
+
+    [SerializeField] private AudioSource _source;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -43,9 +45,10 @@ public class PotatoMine : MonoBehaviour
             if (other.tag == "Zombie")
             {
                 Instakill instakill = Instantiate(explosion, transform.position, transform.rotation).GetComponent<Instakill>();
-                instakill.Setup(explosionSizeX,explosionSizeY, damage);
+                instakill.Setup(explosionSizeX,explosionSizeY, damage, null, false);
                 state = PotatoMineState.unarmed;
                 animator.SetInteger("State", (int)state);
+                _source.PlayOneShot(_source.clip);
                 //play sound here
                 Destroy(gameObject, 0.2f);
             }

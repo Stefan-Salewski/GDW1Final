@@ -41,6 +41,8 @@ public class SeedPacketManager : MonoBehaviour
     [SerializeField]
     private GameObject shovelHover, shovelHoverPrefab;
 
+    [SerializeField] private AudioSource source;
+
     void Start()
     {
         //create all of our visuals for hovering and turn them off
@@ -144,6 +146,7 @@ public class SeedPacketManager : MonoBehaviour
                     Plant plantScript = hitPlant.GetComponent<Plant>();
                     plantScript.GetTileImOn().RemovePlant(plantScript);
                     Destroy(hitPlant.gameObject);
+                    source.PlayOneShot(source.clip);
                     shoveling = false;
                     shovelHover.SetActive(false);
                 }

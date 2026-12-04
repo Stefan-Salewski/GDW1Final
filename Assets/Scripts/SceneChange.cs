@@ -15,7 +15,8 @@ public class SceneChange : MonoBehaviour
 
     public void StartGame(string sceneName)
     {
-        StartCoroutine(SceneWait(sceneName));  
+        StartCoroutine(SceneWait(sceneName));
+        Time.timeScale = 1f;
     }
 
     private IEnumerator SceneWait(string sceneName)
@@ -25,12 +26,13 @@ public class SceneChange : MonoBehaviour
         //
 
         yield return new WaitForSeconds(delayInSeconds);
-
+        Time.timeScale = 1f;
         SceneManager.LoadScene(sceneName);
     }
 
     public void BackButton(string name)
     {
+        Time.timeScale = 1f;
         SceneManager.LoadScene(name);
     }
 

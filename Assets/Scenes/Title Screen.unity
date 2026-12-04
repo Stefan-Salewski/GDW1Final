@@ -603,7 +603,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bcb52e2dcbcb4ab478a842a601bbb931, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneChange
-  sceneName: 
+  sceneName: SampleScene
   delayInSeconds: 2
 --- !u!4 &917818907
 Transform:

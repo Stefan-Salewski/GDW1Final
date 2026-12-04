@@ -26,6 +26,9 @@ public class PlantCard : MonoBehaviour, IPointerDownHandler
     private GameObject cantAffordTint;
 
     [SerializeField] private Image plantImageOnCard;
+    
+    [SerializeField] AudioSource audioSource;
+    [SerializeField] AudioClip[] sounds;
 
     public void Setup(PlantCardData data, int _index)
     {
@@ -43,6 +46,7 @@ public class PlantCard : MonoBehaviour, IPointerDownHandler
         cooldownSlider.maxValue = data.cooldown;
         cooldownSlider.value = data.initialCooldown;
         plantImageOnCard.sprite = seedPacketArt;
+        plantImageOnCard.gameObject.transform.localScale = data.imageCardScale;
     }
 
     public void Update()
@@ -81,6 +85,7 @@ public class PlantCard : MonoBehaviour, IPointerDownHandler
 
     public void BuyPlant()
     {
+        audioSource.PlayOneShot(sounds[0]);
         //if cooldown isnt ready or we dont have enough sun return
         if (!cooldownReady || !canBuy)
         {
@@ -96,8 +101,10 @@ public class PlantCard : MonoBehaviour, IPointerDownHandler
     public void FinalizeBuy()
     {
         cantAffordTint.SetActive(false);
-        currentCooldown = cooldown;
+        cooldownSlider.maxValue = cooldown - cooldown * PowerUpManager.Instance.CooldownBonus;
+        currentCooldown = cooldown - cooldown * PowerUpManager.Instance.CooldownBonus;
         GameManager.Instance.removeSun(cost);
+        audioSource.PlayOneShot(sounds[1]);
     }
     
     public PlantLayer GetPlantLayer()

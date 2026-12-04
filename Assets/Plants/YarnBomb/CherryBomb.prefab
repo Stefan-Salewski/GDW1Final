@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2636022543118553959}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: bone_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -47,7 +47,7 @@ GameObject:
   - component: {fileID: 3591419444871412757}
   - component: {fileID: 6511384463478152136}
   - component: {fileID: 2120915586047553418}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: CherryBomb
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -190,6 +190,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Plant
   plantLayer: 1
   row: 0
+  sr: {fileID: 8005215300977254834}
 --- !u!114 &6511384463478152136
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -203,6 +204,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   health: 300
+  maxHealth: 0
   onDeath:
     m_PersistentCalls:
       m_Calls:
@@ -218,6 +220,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  healingParticles: {fileID: 961429160495863459, guid: 1995c42e0993df947a675d67cbd58f70, type: 3}
 --- !u!114 &2120915586047553418
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -230,8 +233,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0325a4f48326aa5489e10996fe5c54c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Cherrybomb
-  armingTime: 1.5
   explosion: {fileID: 4871196089245735334, guid: ff08884303e66954e8bdef6d2c20fb7e, type: 3}
+  vfx: {fileID: 8674888704906127736, guid: 19ec7293c620a3143b5f225c2e9b6d11, type: 3}
   explosionSizeX: 4
   explosionSizeY: 4.5
   damage: 1500
@@ -244,7 +247,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2883606121377835869}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: bone_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -276,7 +279,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6080279599312966676}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: bone_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -308,7 +311,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6041680276024000982}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: bone_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 012b11740753aa549b602ea6550b491f, type: 3}
   m_Name: Basic
   m_EditorClassIdentifier: Assembly-CSharp::ZombieData
-  Name: Basic Zombie
-  prefab: {fileID: 5218907488253908773, guid: ceb46c4bc0f2bb343af385ce0ca09ecf, type: 3}
+  Name: Basic Rat
+  prefab: {fileID: 8863614089708127849, guid: 0e2f4b45939946743a310b952a8008e9, type: 3}
   points: 1
   weight: 4000
